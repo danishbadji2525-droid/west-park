@@ -1,0 +1,270 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); color: var(--color-text-primary); }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; border-bottom: 0.5px solid var(--color-border-tertiary); background: var(--color-background-primary); position: sticky; top: 0; z-index: 10; }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo-icon { width: 36px; height: 36px; background: #5a3e2b; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .nav-logo-text { font-size: 16px; font-weight: 500; color: var(--color-text-primary); }
+  .nav-logo-sub { font-size: 11px; color: var(--color-text-secondary); letter-spacing: 0.08em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a { font-size: 14px; color: var(--color-text-secondary); text-decoration: none; cursor: pointer; }
+  .nav-links a:hover { color: var(--color-text-primary); }
+
+  .hero { position: relative; height: 480px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .hero-img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; filter: brightness(0.55); }
+  .hero-content { position: relative; text-align: center; color: #fff; padding: 2rem; }
+  .hero-badge { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.35); border-radius: 20px; font-size: 12px; padding: 4px 14px; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1rem; }
+  .hero-title { font-size: 38px; font-weight: 500; line-height: 1.2; margin-bottom: 0.75rem; }
+  .hero-sub { font-size: 16px; opacity: 0.85; margin-bottom: 1.5rem; max-width: 420px; margin-left: auto; margin-right: auto; }
+  .btn-primary { background: #5a3e2b; color: #fff; border: none; border-radius: var(--border-radius-md); padding: 10px 22px; font-size: 14px; cursor: pointer; font-weight: 500; }
+  .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.6); border-radius: var(--border-radius-md); padding: 10px 22px; font-size: 14px; cursor: pointer; margin-left: 10px; }
+
+  .section { padding: 3rem 2rem; }
+  .section-title { font-size: 24px; font-weight: 500; margin-bottom: 0.5rem; }
+  .section-sub { font-size: 15px; color: var(--color-text-secondary); margin-bottom: 2rem; line-height: 1.6; }
+  .divider { width: 40px; height: 3px; background: #5a3e2b; border-radius: 2px; margin: 0.75rem 0 1.5rem; }
+
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; }
+  .feature-card { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 1.25rem; text-align: center; }
+  .feature-icon { font-size: 26px; color: #5a3e2b; margin-bottom: 0.75rem; }
+  .feature-title { font-size: 14px; font-weight: 500; margin-bottom: 0.25rem; }
+  .feature-desc { font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; }
+
+  .about-split { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+  .about-img-wrapper { border-radius: var(--border-radius-lg); overflow: hidden; height: 280px; }
+  .about-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+  .about-text p { font-size: 15px; color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 1rem; }
+  .tag { display: inline-block; background: #f5ede4; color: #5a3e2b; border-radius: 20px; font-size: 12px; padding: 3px 12px; margin-right: 6px; margin-bottom: 6px; }
+
+  .menu-tabs { display: flex; gap: 8px; margin-bottom: 1.5rem; }
+  .tab { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 7px 16px; font-size: 13px; cursor: pointer; color: var(--color-text-secondary); }
+  .tab.active { background: #5a3e2b; color: #fff; border-color: #5a3e2b; }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .menu-item { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; }
+  .menu-item-name { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .menu-item-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; margin-bottom: 8px; }
+  .menu-item-price { font-size: 14px; font-weight: 500; color: #5a3e2b; }
+
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .gallery-img { border-radius: var(--border-radius-md); overflow: hidden; height: 160px; }
+  .gallery-img img { width: 100%; height: 100%; object-fit: cover; }
+
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .review-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; }
+  .review-stars { color: #e8a020; font-size: 14px; margin-bottom: 8px; }
+  .review-text { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 10px; font-style: italic; }
+  .review-author { font-size: 12px; font-weight: 500; }
+
+  .info-strip { background: var(--color-background-secondary); padding: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; border-top: 0.5px solid var(--color-border-tertiary); }
+  .info-item { display: flex; align-items: flex-start; gap: 10px; }
+  .info-icon { font-size: 20px; color: #5a3e2b; margin-top: 2px; }
+  .info-label { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .info-value { font-size: 14px; font-weight: 500; line-height: 1.5; }
+
+  .footer { padding: 1.5rem 2rem; border-top: 0.5px solid var(--color-border-tertiary); text-align: center; }
+  .footer p { font-size: 12px; color: var(--color-text-secondary); }
+
+  .bg-warm { background: #faf7f3; }
+</style>
+
+<h2 class="sr-only">West Park Tea Rooms — website for the historic café in Wolverhampton's West Park</h2>
+
+<nav class="nav">
+  <div class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d4a574" stroke-width="1.8"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+    </div>
+    <div>
+      <div class="nav-logo-text">West Park Tea Rooms</div>
+      <div class="nav-logo-sub">Est. 1902 · Wolverhampton</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a onclick="document.getElementById('menu-sec').scrollIntoView({behavior:'smooth'})">Menu</a>
+    <a onclick="document.getElementById('about-sec').scrollIntoView({behavior:'smooth'})">About</a>
+    <a onclick="document.getElementById('gallery-sec').scrollIntoView({behavior:'smooth'})">Gallery</a>
+    <a onclick="document.getElementById('visit-sec').scrollIntoView({behavior:'smooth'})">Visit</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <img class="hero-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/West_Park%2C_Wolverhampton_-_geograph.org.uk_-_1311039.jpg/1200px-West_Park%2C_Wolverhampton_-_geograph.org.uk_-_1311039.jpg" alt="West Park Wolverhampton" />
+  <div class="hero-content">
+    <div class="hero-badge">Est. 1902 · Historic Victorian Café</div>
+    <div class="hero-title">A Cup of Calm<br>in the Heart of the Park</div>
+    <div class="hero-sub">Freshly prepared food, homemade cakes, and great coffee — nestled inside Wolverhampton's most beloved Victorian park.</div>
+    <button class="btn-primary" onclick="document.getElementById('menu-sec').scrollIntoView({behavior:'smooth'})">See our menu</button>
+    <button class="btn-outline" onclick="document.getElementById('visit-sec').scrollIntoView({behavior:'smooth'})">Find us</button>
+  </div>
+</div>
+
+<div class="section">
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon"><i class="ti ti-leaf" aria-hidden="true"></i></div>
+      <div class="feature-title">Fresh & homemade</div>
+      <div class="feature-desc">Cakes, pastries, and savoury dishes made fresh daily</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="ti ti-trees" aria-hidden="true"></i></div>
+      <div class="feature-title">Park views</div>
+      <div class="feature-desc">Outdoor seating surrounded by beautiful Victorian parkland</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="ti ti-building" aria-hidden="true"></i></div>
+      <div class="feature-title">1902 heritage</div>
+      <div class="feature-desc">Housed in a charming Victorian chalet with original character</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="ti ti-heart" aria-hidden="true"></i></div>
+      <div class="feature-title">Community heart</div>
+      <div class="feature-desc">Weekly Memory Café and events for the local community</div>
+    </div>
+  </div>
+</div>
+
+<div id="about-sec" class="section" style="background: #faf7f3; border-top: 0.5px solid var(--color-border-tertiary); border-bottom: 0.5px solid var(--color-border-tertiary);">
+  <div class="about-split">
+    <div class="about-img-wrapper">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/West_Park_Tea_Rooms_Wolverhampton.jpg/800px-West_Park_Tea_Rooms_Wolverhampton.jpg" alt="West Park Tea Rooms building" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/West_Park%2C_Wolverhampton_-_geograph.org.uk_-_1311039.jpg/800px-West_Park%2C_Wolverhampton_-_geograph.org.uk_-_1311039.jpg'" />
+    </div>
+    <div class="about-text">
+      <div class="section-title">A Wolverhampton treasure</div>
+      <div class="divider"></div>
+      <p>West Park Tea Rooms has been serving visitors since 1902, nestled inside the historic West Park — one of Wolverhampton's most loved green spaces, opened in 1881. Following a Heritage Lottery Fund refurbishment in 2005, the Victorian chalet has been lovingly restored.</p>
+      <p>From a quick coffee and a slice of homemade cake to a leisurely lunch with views of the ornamental lake, every visit feels like a welcome escape from the everyday.</p>
+      <div>
+        <span class="tag">Indoor seating</span>
+        <span class="tag">Outdoor terrace</span>
+        <span class="tag">Dog friendly</span>
+        <span class="tag">Family friendly</span>
+        <span class="tag">Memory Café</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="menu-sec" class="section">
+  <div style="text-align: center; margin-bottom: 1.5rem;">
+    <div class="section-title">Our menu</div>
+    <div class="divider" style="margin: 0.75rem auto 0;"></div>
+  </div>
+  <div class="menu-tabs" style="justify-content: center;">
+    <div class="tab active" onclick="showTab('hot')">Hot drinks</div>
+    <div class="tab" onclick="showTab('food')">Food</div>
+    <div class="tab" onclick="showTab('cakes')">Cakes</div>
+  </div>
+
+  <div id="tab-hot" class="menu-grid">
+    <div class="menu-item"><div class="menu-item-name">Tea (pot)</div><div class="menu-item-desc">Traditional black tea, freshly brewed</div><div class="menu-item-price">£1.80</div></div>
+    <div class="menu-item"><div class="menu-item-name">Americano</div><div class="menu-item-desc">Rich espresso with hot water</div><div class="menu-item-price">£2.20</div></div>
+    <div class="menu-item"><div class="menu-item-name">Cappuccino</div><div class="menu-item-desc">Espresso with steamed milk and froth</div><div class="menu-item-price">£2.50</div></div>
+    <div class="menu-item"><div class="menu-item-name">Latte</div><div class="menu-item-desc">Smooth espresso with lots of steamed milk</div><div class="menu-item-price">£2.50</div></div>
+    <div class="menu-item"><div class="menu-item-name">Hot chocolate</div><div class="menu-item-desc">Rich and creamy with a swirl of cream</div><div class="menu-item-price">£2.60</div></div>
+    <div class="menu-item"><div class="menu-item-name">Herbal tea</div><div class="menu-item-desc">Selection of fruit and herbal infusions</div><div class="menu-item-price">£1.90</div></div>
+  </div>
+  <div id="tab-food" class="menu-grid" style="display:none;">
+    <div class="menu-item"><div class="menu-item-name">Bacon bap</div><div class="menu-item-desc">Freshly cooked back bacon in a soft roll</div><div class="menu-item-price">£3.50</div></div>
+    <div class="menu-item"><div class="menu-item-name">Jacket potato</div><div class="menu-item-desc">With choice of filling — cheese, beans, or tuna</div><div class="menu-item-price">£4.50</div></div>
+    <div class="menu-item"><div class="menu-item-name">Sandwich</div><div class="menu-item-desc">Made to order with a choice of fillings</div><div class="menu-item-price">£3.80</div></div>
+    <div class="menu-item"><div class="menu-item-name">Toasted teacake</div><div class="menu-item-desc">Served warm with butter and jam</div><div class="menu-item-price">£2.00</div></div>
+    <div class="menu-item"><div class="menu-item-name">Soup of the day</div><div class="menu-item-desc">Homemade, served with crusty bread</div><div class="menu-item-price">£3.50</div></div>
+    <div class="menu-item"><div class="menu-item-name">Beans on toast</div><div class="menu-item-desc">Classic comfort food</div><div class="menu-item-price">£3.00</div></div>
+  </div>
+  <div id="tab-cakes" class="menu-grid" style="display:none;">
+    <div class="menu-item"><div class="menu-item-name">Victoria sponge</div><div class="menu-item-desc">Classic jam and cream filling</div><div class="menu-item-price">£2.20</div></div>
+    <div class="menu-item"><div class="menu-item-name">Carrot cake</div><div class="menu-item-desc">With cream cheese frosting</div><div class="menu-item-price">£2.40</div></div>
+    <div class="menu-item"><div class="menu-item-name">Scone</div><div class="menu-item-desc">Served with clotted cream and jam</div><div class="menu-item-price">£2.00</div></div>
+    <div class="menu-item"><div class="menu-item-name">Flapjack</div><div class="menu-item-desc">Homemade golden oat flapjack</div><div class="menu-item-price">£1.50</div></div>
+    <div class="menu-item"><div class="menu-item-name">Brownie</div><div class="menu-item-desc">Rich chocolate, served warm</div><div class="menu-item-price">£2.00</div></div>
+    <div class="menu-item"><div class="menu-item-name">Daily special cake</div><div class="menu-item-desc">Ask at the counter — changes daily!</div><div class="menu-item-price">from £2.00</div></div>
+  </div>
+  <p style="font-size: 12px; color: var(--color-text-secondary); text-align: center; margin-top: 1rem;">Prices are approximate. Please ask staff for the current menu and daily specials.</p>
+</div>
+
+<div id="gallery-sec" class="section" style="background: #faf7f3; border-top: 0.5px solid var(--color-border-tertiary); border-bottom: 0.5px solid var(--color-border-tertiary);">
+  <div style="text-align: center; margin-bottom: 1.5rem;">
+    <div class="section-title">The park & tea rooms</div>
+    <div class="divider" style="margin: 0.75rem auto 0;"></div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/West_Park%2C_Wolverhampton_-_geograph.org.uk_-_1311039.jpg/800px-West_Park%2C_Wolverhampton_-_geograph.org.uk_-_1311039.jpg" alt="West Park lake" /></div>
+    <div class="gallery-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/West_Park_Wolverhampton.jpg/800px-West_Park_Wolverhampton.jpg" alt="West Park" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/West_Park_Lake_-_geograph.org.uk_-_1311041.jpg/800px-West_Park_Lake_-_geograph.org.uk_-_1311041.jpg'" /></div>
+    <div class="gallery-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/West_Park_Lake_-_geograph.org.uk_-_1311041.jpg/800px-West_Park_Lake_-_geograph.org.uk_-_1311041.jpg" alt="West Park lake view" /></div>
+    <div class="gallery-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/West_Park_bandstand_-_geograph.org.uk_-_1311044.jpg/800px-West_Park_bandstand_-_geograph.org.uk_-_1311044.jpg" alt="West Park bandstand" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/West_Park%2C_Wolverhampton_-_geograph.org.uk_-_1311039.jpg/800px-West_Park%2C_Wolverhampton_-_geograph.org.uk_-_1311039.jpg'" /></div>
+    <div class="gallery-img" style="grid-column: span 2;"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/West_Park_in_the_Spring_-_geograph.org.uk_-_1311043.jpg/1200px-West_Park_in_the_Spring_-_geograph.org.uk_-_1311043.jpg" alt="West Park in spring" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/West_Park%2C_Wolverhampton_-_geograph.org.uk_-_1311039.jpg/1200px-West_Park%2C_Wolverhampton_-_geograph.org.uk_-_1311039.jpg'" style="width:100%;height:100%;object-fit:cover;" /></div>
+  </div>
+</div>
+
+<div class="section">
+  <div style="text-align: center; margin-bottom: 1.5rem;">
+    <div class="section-title">What our visitors say</div>
+    <div class="divider" style="margin: 0.75rem auto 0;"></div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Each member of staff so kind and helpful. Nothing is too much trouble for them. Such a lovely setting that is a jewel for Wolverhampton."</div>
+      <div class="review-author">Caroline H.</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"A sanctuary where kindness and culinary excellence blend harmoniously. From the moment you step inside, you are greeted with a genuine welcome."</div>
+      <div class="review-author">Shaun D.</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★☆</div>
+      <div class="review-text">"Great coffee, lovely cakes and the outdoor seating is perfect when the sun's out. Such a wonderful spot after a walk around the park."</div>
+      <div class="review-author">Local visitor</div>
+    </div>
+  </div>
+  <p style="font-size: 12px; color: var(--color-text-secondary); text-align: center; margin-top: 1rem;">Rated 4.1/5 on Google · 141+ reviews</p>
+</div>
+
+<div id="visit-sec" class="info-strip">
+  <div class="info-item">
+    <i class="ti ti-map-pin info-icon" aria-hidden="true"></i>
+    <div>
+      <div class="info-label">Address</div>
+      <div class="info-value">Chalet Tea Rooms, West Park<br>Park Road West<br>Wolverhampton WV1 4PN</div>
+    </div>
+  </div>
+  <div class="info-item">
+    <i class="ti ti-clock info-icon" aria-hidden="true"></i>
+    <div>
+      <div class="info-label">Opening hours</div>
+      <div class="info-value">Mon–Sun: 9am – 4pm<br><span style="font-size:12px; color: var(--color-text-secondary);">Hours may vary seasonally</span></div>
+    </div>
+  </div>
+  <div class="info-item">
+    <i class="ti ti-phone info-icon" aria-hidden="true"></i>
+    <div>
+      <div class="info-label">Phone</div>
+      <div class="info-value">+44 1902 552 122</div>
+    </div>
+  </div>
+  <div class="info-item">
+    <i class="ti ti-bus info-icon" aria-hidden="true"></i>
+    <div>
+      <div class="info-label">Getting here</div>
+      <div class="info-value">Easy access from Wolverhampton city centre<br><span style="font-size:12px; color: var(--color-text-secondary);">Free parking nearby on Park Rd West</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <p>© West Park Tea Rooms · Park Road West, Wolverhampton WV1 4PN · +44 1902 552 122</p>
+  <p style="margin-top: 4px;">A welcoming community café in the heart of West Park since 1902</p>
+</div>
+
+<script>
+function showTab(name) {
+  ['hot','food','cakes'].forEach(t => {
+    document.getElementById('tab-'+t).style.display = t === name ? 'grid' : 'none';
+  });
+  document.querySelectorAll('.tab').forEach((el, i) => {
+    el.classList.toggle('active', ['hot','food','cakes'][i] === name);
+  });
+}
+</script>
